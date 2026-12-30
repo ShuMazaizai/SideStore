@@ -65,11 +65,7 @@ jobs:
                       "twoyi": "https://twoyi.app/ios/source.json",
                       "iPadn": "https://raw.githubusercontent.com/mengangs/ipadn/main/altstore-source.json"
                   },
-                      "GestaltX": "https://raw.githubusercontent.com/bebound/AltGallery/master/apps/GestaltX/apps.json",
-                      "Erosion-CN": "https://raw.githubusercontent.com/Kianuni/Erosion-CN/main/apps.json",
-                      "AirBeep": "https://raw.githubusercontent.com/bebound/AltGallery/master/apps/AirBeep/apps.json",
-                      "ForceDuo": "https://raw.githubusercontent.com/jinleishi92-ctrl/ios-source/main/apps.json",
-                      "MLoc": "https://raw.githubusercontent.com/dbwxxxxxx/ipa-source/main/appstore.json",
+
                   "releases": {
                       "WrapPin": [
                           "suversal/WrapPin",
