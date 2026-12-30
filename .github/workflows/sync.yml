@@ -30,6 +30,19 @@ jobs:
               with urllib.request.urlopen(req,timeout=25) as f:
                   return json.loads(f.read(8000000))
           
+          from datetime import datetime, timezone, timedelta
+
+          # 上游仅提供日期或未标明时区时，以北京时间解释。无效日期排在最后。
+          LOCAL = timezone(timedelta(hours=8))
+          def published_at(app):
+              try:
+                  dt = datetime.fromisoformat(app['versionDate'].replace('Z', '+00:00'))
+                  if dt.tzinfo is None:
+                      dt = dt.replace(tzinfo=LOCAL)
+                  return dt.timestamp()
+              except (KeyError, TypeError, AttributeError, ValueError, OverflowError):
+                  return float('-inf')
+
           def normalize(app):
               app=dict(app)
               versions=app.get('versions') or [dict(version=app['version'],date=app['versionDate'],size=app['size'],downloadURL=app['downloadURL'])]
@@ -122,6 +135,7 @@ jobs:
                       for key,state in status.items():
                           print('- '+key+' · '+state,file=f)
               if not items: raise RuntimeError('No valid apps')
+              items.sort(key=published_at, reverse=True)
               src=dict(name='SideStore · 个人应用',identifier='personal.shumazaizai.apps',apps=items,news=[],
                        sourceURL='https://raw.githubusercontent.com/'+os.getenv('GITHUB_REPOSITORY','ShuMazaizai/SideStore')+'/'+os.getenv('GITHUB_REF_NAME','main')+'/All.json')
               tmp=Path('All.json.tmp')
