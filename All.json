@@ -1,0 +1,300 @@
+{
+  "name": "SideStore · 个人应用",
+  "identifier": "personal.shumazaizai.apps",
+  "apps": [
+    {
+      "name": "HGhubX",
+      "bundleIdentifier": "com.hghubx.app",
+      "developerName": "HGhubX",
+      "subtitle": "视频客户端",
+      "localizedDescription": "HGhubX 视频客户端。以视频源插件提供内容，支持本地收藏与观看记录。",
+      "iconURL": "https://raw.githubusercontent.com/zxsos/HGhubX/main/src-tauri/icons/128x128@2x.png",
+      "tintColor": "06465b",
+      "screenshotURLs": [],
+      "versions": [
+        {
+          "version": "3.10.4",
+          "date": "2026-12-30",
+          "size": 21911095,
+          "downloadURL": "https://github.com/zxsos/HGhubX/releases/download/v3.10.4/HGhubX_3.10.4_ios.ipa",
+          "localizedDescription": "加速视频源切换、静默预热与首页/分类跨源缓存，内置 LGPL MPVKit，并修复窄屏设置页下拉挤压与错误恢复网格空槽问题。",
+          "minOSVersion": "15.0"
+        }
+      ],
+      "appPermissions": {
+        "entitlements": [],
+        "privacy": {
+          "NSCameraUsageDescription": "扫描局域网设备二维码以连接并同步数据",
+          "NSLocalNetworkUsageDescription": "发现并连接同一局域网内的其他 HGhubX 设备，用于传输视频源、同步记录与跨设备接力"
+        }
+      },
+      "version": "3.10.4",
+      "versionDate": "2026-12-30",
+      "size": 21911095,
+      "downloadURL": "https://github.com/zxsos/HGhubX/releases/download/v3.10.4/HGhubX_3.10.4_ios.ipa",
+      "versionDescription": "加速视频源切换、静默预热与首页/分类跨源缓存，内置 LGPL MPVKit，并修复窄屏设置页下拉挤压与错误恢复网格空槽问题。",
+      "catalogKey": "HGhubX"
+    },
+    {
+      "beta": false,
+      "name": "LiveContainer (nightly)",
+      "bundleIdentifier": "com.kdt.livecontainer",
+      "developerName": "LiveContainer Team",
+      "subtitle": "Run iOS apps without actually installing them!",
+      "version": "3.8.18",
+      "versionDate": "2026-12-27T13:27:15Z",
+      "downloadURL": "https://github.com/LiveContainer/LiveContainer/releases/download/nightly/LiveContainer.ipa",
+      "localizedDescription": "Run iOS apps without actually installing them!",
+      "iconURL": "https://raw.githubusercontent.com/LiveContainer/LiveContainer/main/screenshots/AppIcon1024.png",
+      "tintColor": "#0784FC",
+      "category": "utilities",
+      "size": 3088770,
+      "screenshotURLs": [
+        "https://raw.githubusercontent.com/LiveContainer/LiveContainer/main/screenshots/1.png"
+      ],
+      "appPermissions": {
+        "entitlements": [
+          "application-identifier",
+          "com.apple.security.application-groups",
+          "get-task-allow",
+          "keychain-access-groups",
+          "com.apple.developer.kernel.extended-virtual-addressing",
+          "com.apple.developer.kernel.increased-memory-limit",
+          "com.apple.developer.healthkit.background-delivery",
+          "com.apple.developer.healthkit",
+          "com.apple.developer.healthkit.access"
+        ],
+        "privacy": {
+          "LSRequiresIPhoneOS": "The guest app is requesting for this permission.",
+          "NFCReaderUsageDescription": "The guest app is requesting for this permission.",
+          "NSAppleMusicUsageDescription": "The guest app is requesting for this permission.",
+          "NSBluetoothAlwaysUsageDescription": "The guest app is requesting for this permission.",
+          "NSBluetoothPeripheralUsageDescription": "The guest app is requesting for this permission.",
+          "NSCalendarsFullAccessUsageDescription": "The guest app is requesting for this permission.",
+          "NSCalendarsWriteOnlyAccessUsageDescription": "The guest app is requesting for this permission.",
+          "NSCameraUsageDescription": "The guest app is requesting for this permission.",
+          "NSContactsUsageDescription": "The guest app is requesting for this permission.",
+          "NSFaceIDUsageDescription": "The guest app is requesting for this permission.",
+          "NSFallDetectionUsageDescription": "The guest app is requesting for this permission.",
+          "NSGKFriendListUsageDescription": "The guest app is requesting for this permission.",
+          "NSHealthClinicalHealthRecordsShareUsageDescription": "The guest app is requesting for this permission.",
+          "NSHealthRequiredReadAuthorizationTypeIdentifiers": "The guest app is requesting for this permission.",
+          "NSHomeKitUsageDescription": "The guest app is requesting for this permission.",
+          "NSIdentityUsageDescription": "The guest app is requesting for this permission.",
+          "NSLocalNetworkUsageDescription": "The guest app is requesting for this permission.",
+          "NSLocationDefaultAccuracyReduced": "The guest app is requesting for this permission.",
+          "NSLocationTemporaryUsageDescriptionDictionary": "The guest app is requesting for this permission.",
+          "NSLocationUsageDescription": "The guest app is requesting for this permission.",
+          "NSLocationWhenInUseUsageDescription": "The guest app is requesting for this permission.",
+          "NSMicrophoneUsageDescription": "The guest app is requesting for this permission.",
+          "NSMotionUsageDescription": "The guest app is requesting for this permission.",
+          "NSNearbyInteractionAllowOnceUsageDescription": "The guest app is requesting for this permission.",
+          "NSNearbyInteractionUsageDescription": "The guest app is requesting for this permission.",
+          "NSPhotoLibraryAddUsageDescription": "The guest app is requesting for this permission.",
+          "NSPhotoLibraryUsageDescription": "The guest app is requesting for this permission.",
+          "NSRemindersFullAccessUsageDescription": "The guest app is requesting for this permission.",
+          "NSSensorKitUsageDescription": "The guest app is requesting for this permission.",
+          "NSSiriUsageDescription": "The guest app is requesting for this permission.",
+          "NSSpeechRecognitionUsageDescription": "The guest app is requesting for this permission.",
+          "NSUserTrackingUsageDescription": "The guest app is requesting for this permission.",
+          "SBAppUsesLocalNotifications": "The guest app is requesting for this permission.",
+          "UIApplicationSceneManifest": "The guest app is requesting for this permission.",
+          "NSHealthUpdateUsageDescription": "The guest app is requesting for this permission.",
+          "NSHealthShareUsageDescription": "The guest app is requesting for this permission.",
+          "NSLocationAlwaysAndWhenInUseUsageDescription": "The guest app is requesting for this permission."
+        }
+      },
+      "versions": [
+        {
+          "version": "3.8.18",
+          "size": 3088770,
+          "downloadURL": "https://github.com/LiveContainer/LiveContainer/releases/download/nightly/LiveContainer.ipa",
+          "date": "2026-12-27T13:27:15Z"
+        }
+      ],
+      "versionDescription": "",
+      "catalogKey": "LiveContainer"
+    },
+    {
+      "name": "Andarium",
+      "bundleIdentifier": "com.imxieyi.andarium",
+      "developerName": "imxieyi",
+      "subtitle": "Android on iPhone and iPad",
+      "localizedDescription": "Andarium runs the Android system on iPhone and iPad. It is built on the Kernarium runtime, which runs a real Linux kernel natively and emulates only the code of the apps, with graphics drawn through Metal.\n\nIt needs iOS 26 or later. With a free Apple ID, Android gets less memory. JIT is optional and experimental.",
+      "iconURL": "https://raw.githubusercontent.com/imxieyi/Kernarium/main/sideload/andarium.png",
+      "versions": [
+        {
+          "version": "1.4",
+          "buildVersion": "27",
+          "date": "2026-12-26",
+          "localizedDescription": "Apps open up to 5% faster than in 1.3. With JIT, they open up to 23% faster than in 1.3 with JIT.\n\nNew:\n- Use Face ID or Touch ID to unlock Android and sign in to apps. Turn it on under Security on Home.\n- Android and this device can share copied text in both directions without tapping each time. Turn on Clipboard under Capabilities on Home.\n- Android apps can find printers, speakers and other devices on your local network. Turn on Device discovery under Capabilities on Home.\n- With VoiceOver on, Back, Home, Overview, Volume, Settings and Power appear as keys at the bottom of the screen instead of on the side (a folding iPhone keeps its side keys).\n- Andarium is now also in Arabic, French, German, Korean, Polish, Portuguese (Brazil), Russian, Turkish, Ukrainian and Vietnamese. New Android profiles use this device’s language by default, or the language you set for Andarium in iOS Settings. They also use this device’s voices for text to speech by default.\n- Android’s security patch level is now December 1, 2026.\n\nFixes and improvements:\n- Fixed crashes in some 32-bit apps that show web pages.\n- Fixed Android sometimes having no sound until you restart it, and Android sometimes staying silent after a call or after sound from another app.\n- Fewer freezes while another app prepares its graphics, or when opening Android’s system screens for the first time.\n- VoiceOver no longer speaks at the same time as Android’s screen reader.",
+          "downloadURL": "https://github.com/imxieyi/Kernarium/releases/download/andarium-1.4/Andarium-1.4-27.ipa",
+          "size": 1288224509,
+          "minOSVersion": "26.0"
+        }
+      ],
+      "version": "1.4",
+      "versionDate": "2026-12-26",
+      "size": 1288224509,
+      "downloadURL": "https://github.com/imxieyi/Kernarium/releases/download/andarium-1.4/Andarium-1.4-27.ipa",
+      "versionDescription": "Apps open up to 5% faster than in 1.3. With JIT, they open up to 23% faster than in 1.3 with JIT.\n\nNew:\n- Use Face ID or Touch ID to unlock Android and sign in to apps. Turn it on under Security on Home.\n- Android and this device can share copied text in both directions without tapping each time. Turn on Clipboard under Capabilities on Home.\n- Android apps can find printers, speakers and other devices on your local network. Turn on Device discovery under Capabilities on Home.\n- With VoiceOver on, Back, Home, Overview, Volume, Settings and Power appear as keys at the bottom of the screen instead of on the side (a folding iPhone keeps its side keys).\n- Andarium is now also in Arabic, French, German, Korean, Polish, Portuguese (Brazil), Russian, Turkish, Ukrainian and Vietnamese. New Android profiles use this device’s language by default, or the language you set for Andarium in iOS Settings. They also use this device’s voices for text to speech by default.\n- Android’s security patch level is now December 1, 2026.\n\nFixes and improvements:\n- Fixed crashes in some 32-bit apps that show web pages.\n- Fixed Android sometimes having no sound until you restart it, and Android sometimes staying silent after a call or after sound from another app.\n- Fewer freezes while another app prepares its graphics, or when opening Android’s system screens for the first time.\n- VoiceOver no longer speaks at the same time as Android’s screen reader.",
+      "catalogKey": "Andarium"
+    },
+    {
+      "name": "Swipt",
+      "bundleIdentifier": "io.nekohasekai.swipt",
+      "developerName": "nekohasekai",
+      "localizedDescription": "The universal iOS automation platform.",
+      "category": "utilities",
+      "versions": [
+        {
+          "version": "0.1.0",
+          "absoluteVersion": "0.1.0 (121)",
+          "buildVersion": "121",
+          "date": "2026-12-25T18:04:32Z",
+          "downloadURL": "https://github.com/swipt-automation/swipt/releases/download/nightly/Swipt.ipa",
+          "size": 71176231,
+          "sha256": "bc434287368045991c0cce9b1dd7b86369a4cc287d00fc1a19894a76fc106ecf",
+          "minOSVersion": "16.4"
+        }
+      ],
+      "appPermissions": {
+        "entitlements": [],
+        "privacy": {
+          "NSLocalNetworkUsageDescription": "Swipt connects to developer services on this device and, if you publish its API, accepts connections on the local network.",
+          "NSLocationAlwaysAndWhenInUseUsageDescription": "Swipt gets your approximate location only to keep automating this device while you use other apps or the device is locked. It doesn’t keep your location or send it anywhere.",
+          "NSLocationWhenInUseUsageDescription": "Swipt gets your approximate location only to keep automating this device while you use other apps or the device is locked. It doesn’t keep your location or send it anywhere."
+        }
+      },
+      "iconURL": "https://github.com/swipt-automation/swipt/releases/download/nightly/icon.png",
+      "version": "0.1.0",
+      "versionDate": "2026-12-25T18:04:32Z",
+      "size": 71176231,
+      "downloadURL": "https://github.com/swipt-automation/swipt/releases/download/nightly/Swipt.ipa",
+      "versionDescription": "",
+      "catalogKey": "Swipt"
+    },
+    {
+      "name": "Twoyi",
+      "bundleIdentifier": "app.twoyi",
+      "developerName": "weishu",
+      "subtitle": "A complete Android 13 on iPhone and iPad",
+      "localizedDescription": "Twoyi runs a complete, separate Android 13 system on iPhone and iPad, with its own home screen, apps and data.\nNo jailbreak and no JIT: Android's code is translated ahead of time into native ARM64 code, so Android boots in under 2 seconds, with GPU acceleration and ProMotion.\n\nInstall APKs (and .apks / .xapk / .apkm bundles) from Files, share a folder with iOS, type with the iOS keyboard, use KernelSU.\n\nFree to try for 7 days with every feature, then a one-time license with a year of updates on two devices: https://twoyi.app/pricing\n\n两仪在 iPhone 和 iPad 上运行完整的 Android 13。免费试用 7 天，之后一次买断：https://twoyi.app/zh/pricing",
+      "iconURL": "https://twoyi.app/assets/app-icon.png",
+      "tintColor": "#3DDC84",
+      "category": "utilities",
+      "versions": [
+        {
+          "version": "1.6.2",
+          "buildVersion": "980",
+          "date": "2026-12-21T00:00:00Z",
+          "downloadURL": "https://dl.twoyi.ai/twoyi_1.6.2_980.ipa",
+          "size": 590536949,
+          "minOSVersion": "15.0",
+          "localizedDescription": "- seccomp support: fixes some apps with built-in protection that failed to start\n- On foldable iPhones the screen follows the window orientation instead of rotating wrongly\n- SM4 instructions; faster encryption and SIMD\n- Other performance improvements and fixes"
+        }
+      ],
+      "appPermissions": {
+        "entitlements": [],
+        "privacy": {
+          "NSCameraUsageDescription": "When an Android app opens the camera, twoyi passes the iOS camera image to Android.",
+          "NSLocationWhenInUseUsageDescription": "When an Android app requests location, twoyi passes the iOS location to Android.",
+          "NSMicrophoneUsageDescription": "When an Android app records audio, twoyi passes the iOS microphone to Android.",
+          "NSMotionUsageDescription": "When an Android app uses the step counter, twoyi passes iOS motion data to Android."
+        }
+      },
+      "version": "1.6.2",
+      "versionDate": "2026-12-21T00:00:00Z",
+      "downloadURL": "https://dl.twoyi.ai/twoyi_1.6.2_980.ipa",
+      "size": 590536949,
+      "versionDescription": "- seccomp support: fixes some apps with built-in protection that failed to start\n- On foldable iPhones the screen follows the window orientation instead of rotating wrongly\n- SM4 instructions; faster encryption and SIMD\n- Other performance improvements and fixes",
+      "catalogKey": "twoyi"
+    },
+    {
+      "name": "iPadn",
+      "bundleIdentifier": "app.local.iPadn",
+      "developerName": "mengangs",
+      "subtitle": "Search, download and install the apps you own",
+      "localizedDescription": "Search, download and install the apps you own on iPhone and iPad: older versions, apps removed from sale, regional price comparison, TestFlight download and native install. Free, open source, ad-free, 11 languages.\n\n在 iPhone 和 iPad 上搜索、下载、安装你拥有的 App：历史版本、已下架应用、多地区比价、TestFlight 下载与原生安装。免费开源，没有广告。",
+      "iconURL": "https://raw.githubusercontent.com/mengangs/ipadn/main/docs/images/icon.png",
+      "tintColor": "#111111",
+      "category": "utilities",
+      "screenshots": [
+        "https://raw.githubusercontent.com/mengangs/ipadn/main/docs/images/en/01-search.jpg",
+        "https://raw.githubusercontent.com/mengangs/ipadn/main/docs/images/en/02-detail.jpg",
+        "https://raw.githubusercontent.com/mengangs/ipadn/main/docs/images/en/03-versions.jpg",
+        "https://raw.githubusercontent.com/mengangs/ipadn/main/docs/images/en/04-prices.jpg",
+        "https://raw.githubusercontent.com/mengangs/ipadn/main/docs/images/en/05-downloads.jpg",
+        "https://raw.githubusercontent.com/mengangs/ipadn/main/docs/images/en/06-purchased.jpg",
+        "https://raw.githubusercontent.com/mengangs/ipadn/main/docs/images/en/07-native-install.jpg"
+      ],
+      "versions": [
+        {
+          "version": "2.3.5",
+          "buildVersion": "41",
+          "date": "2026-11-23T15:22:43Z",
+          "localizedDescription": "## iPadn 2.3.5\n\n**目录 / Contents**：[简体中文](#-核心修复与优化) · [TestFlight 说明与免责](#-testflight-实验性说明与免责声明) · [English](#english) · [TestFlight Notice](#testflight-experimental-notice--disclaimer)\n\n本次为 **v2.3.5** 稳定性修复与体验升级版：根治 **iOS 16.0–16.2 强链接符号闪退**、**iOS 27.2 beta 2 历史版本加载闪退** 与 **iPadOS 全屏/专业模式导航栏异常**；**TestFlight 现支持切换下载 Apple TV 等多平台测试包**并统一展示单色客户端标识，同时修复大型/多变体游戏误报「产物校验失败，已清理」及详情页顶部虚化异常；在「设置 › 外观与图标」开放**自定义全部 177 个 Apple 商店地区**（支持搜索筛选、勾选、拖拽排序与国旗展示）；并修复 FairPlay 高熵插件误拒、登录 `5020`/2FA 提示、未购免费应用首次获取旧版报错与「应用包」批量导入打断问题。安装包均未签名，请使用自用签名工具签名后安装。\n\n### 🔧 核心修复与优化\n\n- **修复 iOS 16/27 闪退与 iPadOS 专业模式导航异常**\n  - 移除强链接 iOS 17+/18+ 的 `UnevenRoundedRectangle` 与全部 `.onGeometryChange` 调用，改用向后兼容路径与几何读取实现，根治 iOS 16.0 / 16.0.2 / 16.2 打开界面或卡片时因动态符号缺失导致的闪退。\n  - 修复 iOS 27.2 beta 2 在应用详情页加载历史版本时偶发崩溃的问题（修正版本行布局优先级与骨架屏几何回调防抖阈值）。\n  - 修复 iPadOS 全屏及开启「专业模式」后导航栏切换错乱、标题丢失与工具栏按钮跨标签泄露的问题，改为按当前活动标签隔离独立导航栈。\n- **TestFlight 支持 Apple TV 多平台下载、校验修复与顶部优化**\n  - TestFlight 详情页新增多平台切换（如 `iOS` / `Apple TV`），支持直接下载 Apple TV（tvOS）测试包，并与同一应用的 iOS 测试包独立索引、互不覆盖。\n  - 在「下载」「应用包」「存储空间」「包体详情」「解密详情」等全应用页面为 Apple TV 等非 iPhone 包并列展示单色客户端图标（紧邻单色 TestFlight 图标）；点击 TestFlight 任务与安装包详情均可查看来源、客户端与对应最低系统版本（如 `tvOS`）；Apple TV 测试包下载后与常规商店包一致不显示「安装」按钮且不触发自动安装。\n  - 修复 TestFlight 下载大型/多变体游戏（如多架构或超大二进制包）误报「产物校验失败，已清理」的问题：改用流式读取 Mach-O 头部前缀并兼容 FAT 32/64 位架构 `cryptid` 校验，修正替换 SINF 计数与完整变体（`packages.full`）筛选逻辑。\n  - 修复进入 TestFlight 应用详情页时顶部状态栏与封面衔接处出现浅色虚化断层的显示异常，改用不透明模糊与导航栏原生外观平滑衔接。\n- **设置开放自定义 177 个商店地区（支持搜索筛选与排序）**\n  - 在「设置 › 外观与图标 › 商店地区」开放自定义管理搜索页显示的地区列表，覆盖全部 **177** 个 Apple App Store 商店地区（补齐 `AF`、`LI`）。\n  - 支持按中文名称、英文名称或 ISO‑2 地区代码实时搜索筛选（精确匹配代码优先置顶）、点击勾选、拖拽排序、国旗与代码同屏展示及一键「恢复默认」（至少保留 1 个地区）。\n- **修复 FairPlay 解密误拒、首次获取旧版报错与批量导入体验**\n  - 修复专业模式本机 FairPlay 解密部分高熵插件二进制（如 `_codecs_cn`）时被误判校验失败的问题，补充基于解码后指令特征的放行校验。\n  - 完善 App Store 登录诊断与错误文案：记录 `SAPSigner` 失败阶段详情，修正 `5020` 与双重认证提示文案，避免误导。\n  - 修复未获取过的免费应用首次「获取」并加载历史版本时因 Apple 许可延迟偶发失败的问题（获取许可后自动清理旧缓存并执行短退避重试）。\n  - 修复「应用包」批量导入多个 IPA 时中途自动跳进详情页打断队列的问题，新增实时导入计数（`正在添加安装包（已完成/总数）`）、批量完成提示与可关闭错误横幅。\n\n---\n\n### 📢 官方频道与反馈说明\n\n- **官方 Telegram 频道**：👉 [**https://t.me/ipadn_official**](https://t.me/ipadn_official)\n- **GitHub Issues 仅保留只读归档**：新版安装包与源码优先在官方 Telegram 频道发布；使用问题、排障与 Bug 反馈请直接前往频道**对应版本贴文评论区**提交。\n\n### ⚠️ TestFlight 实验性说明与免责声明\n\n- **实验性功能提醒**：TestFlight 下载与原生安装为 `v2.3.x` 系列推出的**实验性功能**，受 Apple 服务端策略、账号当前有效 Beta 资格、本地网络/代理与本机配对影响，建议先使用备用 Apple 账号体验，勿分享配对文件、令牌或完整备份；详细用法与排障指南见 [README — TestFlight 实验性新功能](README.md#testflight-实验性新功能)。\n- **免责声明**：iPadn 基于 [GPL-2.0-or-later](LICENSE) 开源，仅限个人合法备份、授权测试与技术研究，与 Apple Inc. 无关；因使用本工具带来的账号风控或数据风险由使用者自行承担。\n\n### 📦 安装包与签名源\n\n- `iPadn-2.3.5-unsigned.ipa`：标准版，含实时活动（灵动岛、锁屏进度）与桌面小组件扩展，签名需要 2 个 App ID。\n- `iPadn-2.3.5-lite-unsigned.ipa`：精简版，移除扩展，只需 1 个 App ID；不提供实时活动或小组件，其他功能完全一致。\n- SideStore、AltStore、Feather 等签名工具可添加源：`https://raw.githubusercontent.com/mengangs/ipadn/main/altstore-source.json`。\n\n---\n\n### English\n\n**v2.3.5** delivers key stability fixes and highly requested improvements: eliminates **iOS 16.0–16.2 strong-linked symbol crashes**, **iOS 27.2 beta 2 version-history crashes**, and **iPadOS full-screen / Pro mode toolbar & navigation bugs**; adds **multi-platform TestFlight downloads (including Apple TV)** with monochrome client badges, fixes false validation rejections on large/multi-variant games, and polishes the TestFlight detail top blur; opens a searchable, reorderable **177-region Storefront picker** under Settings › Appearance & icon; and resolves FairPlay high-entropy false rejections, login `5020`/2FA messaging, first-time free-app license retries, and multi-IPA batch import interruptions. Both packages are unsigned—sign with your own tool before installing.\n\n#### Fixes & Improvements Since v2.3.4\n\n- **Fix iOS 16/27 Crashes & iPadOS Pro Mode Navigation**\n  - Removes strong-linked iOS 17+/18+ `UnevenRoundedRectangle` and all `.onGeometryChange` usages in favor of backward-compatible paths and geometry observers, resolving launch and view crashes on iOS 16.0 / 16.0.2 / 16.2.\n  - Fixes a crash on iOS 27.2 beta 2 when loading version history on App Detail by stabilizing row layout priorities and shimmer geometry change thresholds.\n  - Fixes missing titles, broken navigation, and leaked cross-tab toolbars in iPadOS full-screen & Pro mode by isolating a single active `NavigationStack` per tab.\n- **TestFlight Apple TV Support, Validation & Hero Blur Fix**\n  - Adds platform switching (`iOS` / `Apple TV`, etc.) on TestFlight detail pages to download Apple TV (tvOS) beta IPAs alongside iOS builds, indexed cleanly per `(bundle, platform)`.\n  - Places monochrome platform icons beside the monochrome TestFlight icon across **Downloads**, **Packages**, **Storage**, **Package Info**, and **Decryption Detail**; displays source, client platform, and accurate minimum OS (e.g., `tvOS`) in task & package details; hides the Install button and skips Auto-Install for Apple TV IPAs just like regular App Store Apple TV downloads.\n  - Fixes false \"validation failed, cleaned up\" errors on large or multi-variant TestFlight games via streaming Mach-O header prefix reads, FAT 32/64-bit `cryptid` inspection, accurate SINF replacement counting, and `packages.full`-first variant selection.\n  - Eliminates the light top-edge blur band on TestFlight detail pages using opaque hero blur and native navigation bar appearance syncing.\n- **Customizable 177 Storefront Regions with Search & Reorder**\n  - Adds **Settings › Appearance & icon › Storefront Regions** covering all **177** Apple App Store regions (including `AF` and `LI`).\n  - Supports instant search by localized name, English name, or ISO‑2 code (with exact ISO‑2 matches ranked first), tap-to-toggle, drag-to-reorder, flag + code display, and one-tap **Reset to Defaults**.\n- **FairPlay, Login/License Retry & Batch Import Fixes**\n  - Fixes on-device FairPlay decryption falsely rejecting legitimate high-entropy plugin binaries (such as `_codecs_cn`) by accepting verified decrypted instruction streams.\n  - Improves App Store sign-in `5020` / 2FA messaging and adds staged `SAPSigner` failure diagnostics.\n  - Automatically invalidates stale version caches and performs short backoff retries after acquiring a free app license so first-time older-version fetches no longer fail on transient `9610` delays.\n  - Fixes multi-IPA batch import in **Packages** prematurely opening a detail sheet mid-batch, adding live `(done/total)` progress, batch completion toast, and a dismissible error banner.\n\n#### Official Telegram Channel & GitHub Issues Archive\n- **Official Telegram Channel**: [**https://t.me/ipadn_official**](https://t.me/ipadn_official) (new builds & source archives land here first).\n- **GitHub Issues Read-Only**: Please post support questions, TestFlight diagnostics, and bug reports under the matching release post in our Telegram channel.\n\n#### TestFlight Experimental Notice & Disclaimer\n- TestFlight download and native installation in `v2.3.x` are **experimental** and depend on Apple server behavior, active per-account invitations, proxy/DNS setup, and device pairing state. Testing with a secondary Apple Account first is recommended, and never share pairing files, tokens, or unencrypted backups (see [README_EN — TestFlight Experimental](README_EN.md#testflight-experimental)).\n- Released under [GPL-2.0-or-later](LICENSE) for authorized personal testing, backups, and research; unaffiliated with Apple Inc., with all account or data risks assumed by the user.\n\n#### Packages\n- `iPadn-2.3.5-unsigned.ipa`: Standard build with Live Activities & Widgets (requires 2 App IDs).\n- `iPadn-2.3.5-lite-unsigned.ipa`: Lite build without extensions (requires 1 App ID; identical core features).\n- AltStore / SideStore / Feather repo: `https://raw.githubusercontent.com/mengangs/ipadn/main/altstore-source.json`.\n\n更早版本的更新内容见 [Releases](https://github.com/mengangs/ipadn/releases)。",
+          "downloadURL": "https://github.com/mengangs/ipadn/releases/download/v2.3.5/iPadn-2.3.5-unsigned.ipa",
+          "size": 50052300,
+          "minOSVersion": "16.0"
+        }
+      ],
+      "appPermissions": {
+        "entitlements": [],
+        "privacy": {
+          "NSLocalNetworkUsageDescription": "Loads signing resources and serves installation packages over this device's loopback address, and finds this device's installation service."
+        }
+      },
+      "version": "2.3.5",
+      "versionDate": "2026-11-23T15:22:43Z",
+      "versionDescription": "## iPadn 2.3.5\n\n**目录 / Contents**：[简体中文](#-核心修复与优化) · [TestFlight 说明与免责](#-testflight-实验性说明与免责声明) · [English](#english) · [TestFlight Notice](#testflight-experimental-notice--disclaimer)\n\n本次为 **v2.3.5** 稳定性修复与体验升级版：根治 **iOS 16.0–16.2 强链接符号闪退**、**iOS 27.2 beta 2 历史版本加载闪退** 与 **iPadOS 全屏/专业模式导航栏异常**；**TestFlight 现支持切换下载 Apple TV 等多平台测试包**并统一展示单色客户端标识，同时修复大型/多变体游戏误报「产物校验失败，已清理」及详情页顶部虚化异常；在「设置 › 外观与图标」开放**自定义全部 177 个 Apple 商店地区**（支持搜索筛选、勾选、拖拽排序与国旗展示）；并修复 FairPlay 高熵插件误拒、登录 `5020`/2FA 提示、未购免费应用首次获取旧版报错与「应用包」批量导入打断问题。安装包均未签名，请使用自用签名工具签名后安装。\n\n### 🔧 核心修复与优化\n\n- **修复 iOS 16/27 闪退与 iPadOS 专业模式导航异常**\n  - 移除强链接 iOS 17+/18+ 的 `UnevenRoundedRectangle` 与全部 `.onGeometryChange` 调用，改用向后兼容路径与几何读取实现，根治 iOS 16.0 / 16.0.2 / 16.2 打开界面或卡片时因动态符号缺失导致的闪退。\n  - 修复 iOS 27.2 beta 2 在应用详情页加载历史版本时偶发崩溃的问题（修正版本行布局优先级与骨架屏几何回调防抖阈值）。\n  - 修复 iPadOS 全屏及开启「专业模式」后导航栏切换错乱、标题丢失与工具栏按钮跨标签泄露的问题，改为按当前活动标签隔离独立导航栈。\n- **TestFlight 支持 Apple TV 多平台下载、校验修复与顶部优化**\n  - TestFlight 详情页新增多平台切换（如 `iOS` / `Apple TV`），支持直接下载 Apple TV（tvOS）测试包，并与同一应用的 iOS 测试包独立索引、互不覆盖。\n  - 在「下载」「应用包」「存储空间」「包体详情」「解密详情」等全应用页面为 Apple TV 等非 iPhone 包并列展示单色客户端图标（紧邻单色 TestFlight 图标）；点击 TestFlight 任务与安装包详情均可查看来源、客户端与对应最低系统版本（如 `tvOS`）；Apple TV 测试包下载后与常规商店包一致不显示「安装」按钮且不触发自动安装。\n  - 修复 TestFlight 下载大型/多变体游戏（如多架构或超大二进制包）误报「产物校验失败，已清理」的问题：改用流式读取 Mach-O 头部前缀并兼容 FAT 32/64 位架构 `cryptid` 校验，修正替换 SINF 计数与完整变体（`packages.full`）筛选逻辑。\n  - 修复进入 TestFlight 应用详情页时顶部状态栏与封面衔接处出现浅色虚化断层的显示异常，改用不透明模糊与导航栏原生外观平滑衔接。\n- **设置开放自定义 177 个商店地区（支持搜索筛选与排序）**\n  - 在「设置 › 外观与图标 › 商店地区」开放自定义管理搜索页显示的地区列表，覆盖全部 **177** 个 Apple App Store 商店地区（补齐 `AF`、`LI`）。\n  - 支持按中文名称、英文名称或 ISO‑2 地区代码实时搜索筛选（精确匹配代码优先置顶）、点击勾选、拖拽排序、国旗与代码同屏展示及一键「恢复默认」（至少保留 1 个地区）。\n- **修复 FairPlay 解密误拒、首次获取旧版报错与批量导入体验**\n  - 修复专业模式本机 FairPlay 解密部分高熵插件二进制（如 `_codecs_cn`）时被误判校验失败的问题，补充基于解码后指令特征的放行校验。\n  - 完善 App Store 登录诊断与错误文案：记录 `SAPSigner` 失败阶段详情，修正 `5020` 与双重认证提示文案，避免误导。\n  - 修复未获取过的免费应用首次「获取」并加载历史版本时因 Apple 许可延迟偶发失败的问题（获取许可后自动清理旧缓存并执行短退避重试）。\n  - 修复「应用包」批量导入多个 IPA 时中途自动跳进详情页打断队列的问题，新增实时导入计数（`正在添加安装包（已完成/总数）`）、批量完成提示与可关闭错误横幅。\n\n---\n\n### 📢 官方频道与反馈说明\n\n- **官方 Telegram 频道**：👉 [**https://t.me/ipadn_official**](https://t.me/ipadn_official)\n- **GitHub Issues 仅保留只读归档**：新版安装包与源码优先在官方 Telegram 频道发布；使用问题、排障与 Bug 反馈请直接前往频道**对应版本贴文评论区**提交。\n\n### ⚠️ TestFlight 实验性说明与免责声明\n\n- **实验性功能提醒**：TestFlight 下载与原生安装为 `v2.3.x` 系列推出的**实验性功能**，受 Apple 服务端策略、账号当前有效 Beta 资格、本地网络/代理与本机配对影响，建议先使用备用 Apple 账号体验，勿分享配对文件、令牌或完整备份；详细用法与排障指南见 [README — TestFlight 实验性新功能](README.md#testflight-实验性新功能)。\n- **免责声明**：iPadn 基于 [GPL-2.0-or-later](LICENSE) 开源，仅限个人合法备份、授权测试与技术研究，与 Apple Inc. 无关；因使用本工具带来的账号风控或数据风险由使用者自行承担。\n\n### 📦 安装包与签名源\n\n- `iPadn-2.3.5-unsigned.ipa`：标准版，含实时活动（灵动岛、锁屏进度）与桌面小组件扩展，签名需要 2 个 App ID。\n- `iPadn-2.3.5-lite-unsigned.ipa`：精简版，移除扩展，只需 1 个 App ID；不提供实时活动或小组件，其他功能完全一致。\n- SideStore、AltStore、Feather 等签名工具可添加源：`https://raw.githubusercontent.com/mengangs/ipadn/main/altstore-source.json`。\n\n---\n\n### English\n\n**v2.3.5** delivers key stability fixes and highly requested improvements: eliminates **iOS 16.0–16.2 strong-linked symbol crashes**, **iOS 27.2 beta 2 version-history crashes**, and **iPadOS full-screen / Pro mode toolbar & navigation bugs**; adds **multi-platform TestFlight downloads (including Apple TV)** with monochrome client badges, fixes false validation rejections on large/multi-variant games, and polishes the TestFlight detail top blur; opens a searchable, reorderable **177-region Storefront picker** under Settings › Appearance & icon; and resolves FairPlay high-entropy false rejections, login `5020`/2FA messaging, first-time free-app license retries, and multi-IPA batch import interruptions. Both packages are unsigned—sign with your own tool before installing.\n\n#### Fixes & Improvements Since v2.3.4\n\n- **Fix iOS 16/27 Crashes & iPadOS Pro Mode Navigation**\n  - Removes strong-linked iOS 17+/18+ `UnevenRoundedRectangle` and all `.onGeometryChange` usages in favor of backward-compatible paths and geometry observers, resolving launch and view crashes on iOS 16.0 / 16.0.2 / 16.2.\n  - Fixes a crash on iOS 27.2 beta 2 when loading version history on App Detail by stabilizing row layout priorities and shimmer geometry change thresholds.\n  - Fixes missing titles, broken navigation, and leaked cross-tab toolbars in iPadOS full-screen & Pro mode by isolating a single active `NavigationStack` per tab.\n- **TestFlight Apple TV Support, Validation & Hero Blur Fix**\n  - Adds platform switching (`iOS` / `Apple TV`, etc.) on TestFlight detail pages to download Apple TV (tvOS) beta IPAs alongside iOS builds, indexed cleanly per `(bundle, platform)`.\n  - Places monochrome platform icons beside the monochrome TestFlight icon across **Downloads**, **Packages**, **Storage**, **Package Info**, and **Decryption Detail**; displays source, client platform, and accurate minimum OS (e.g., `tvOS`) in task & package details; hides the Install button and skips Auto-Install for Apple TV IPAs just like regular App Store Apple TV downloads.\n  - Fixes false \"validation failed, cleaned up\" errors on large or multi-variant TestFlight games via streaming Mach-O header prefix reads, FAT 32/64-bit `cryptid` inspection, accurate SINF replacement counting, and `packages.full`-first variant selection.\n  - Eliminates the light top-edge blur band on TestFlight detail pages using opaque hero blur and native navigation bar appearance syncing.\n- **Customizable 177 Storefront Regions with Search & Reorder**\n  - Adds **Settings › Appearance & icon › Storefront Regions** covering all **177** Apple App Store regions (including `AF` and `LI`).\n  - Supports instant search by localized name, English name, or ISO‑2 code (with exact ISO‑2 matches ranked first), tap-to-toggle, drag-to-reorder, flag + code display, and one-tap **Reset to Defaults**.\n- **FairPlay, Login/License Retry & Batch Import Fixes**\n  - Fixes on-device FairPlay decryption falsely rejecting legitimate high-entropy plugin binaries (such as `_codecs_cn`) by accepting verified decrypted instruction streams.\n  - Improves App Store sign-in `5020` / 2FA messaging and adds staged `SAPSigner` failure diagnostics.\n  - Automatically invalidates stale version caches and performs short backoff retries after acquiring a free app license so first-time older-version fetches no longer fail on transient `9610` delays.\n  - Fixes multi-IPA batch import in **Packages** prematurely opening a detail sheet mid-batch, adding live `(done/total)` progress, batch completion toast, and a dismissible error banner.\n\n#### Official Telegram Channel & GitHub Issues Archive\n- **Official Telegram Channel**: [**https://t.me/ipadn_official**](https://t.me/ipadn_official) (new builds & source archives land here first).\n- **GitHub Issues Read-Only**: Please post support questions, TestFlight diagnostics, and bug reports under the matching release post in our Telegram channel.\n\n#### TestFlight Experimental Notice & Disclaimer\n- TestFlight download and native installation in `v2.3.x` are **experimental** and depend on Apple server behavior, active per-account invitations, proxy/DNS setup, and device pairing state. Testing with a secondary Apple Account first is recommended, and never share pairing files, tokens, or unencrypted backups (see [README_EN — TestFlight Experimental](README_EN.md#testflight-experimental)).\n- Released under [GPL-2.0-or-later](LICENSE) for authorized personal testing, backups, and research; unaffiliated with Apple Inc., with all account or data risks assumed by the user.\n\n#### Packages\n- `iPadn-2.3.5-unsigned.ipa`: Standard build with Live Activities & Widgets (requires 2 App IDs).\n- `iPadn-2.3.5-lite-unsigned.ipa`: Lite build without extensions (requires 1 App ID; identical core features).\n- AltStore / SideStore / Feather repo: `https://raw.githubusercontent.com/mengangs/ipadn/main/altstore-source.json`.\n\n更早版本的更新内容见 [Releases](https://github.com/mengangs/ipadn/releases)。",
+      "downloadURL": "https://github.com/mengangs/ipadn/releases/download/v2.3.5/iPadn-2.3.5-unsigned.ipa",
+      "size": 50052300,
+      "catalogKey": "iPadn"
+    },
+    {
+      "name": "WrapPin",
+      "bundleIdentifier": "com.suversal.wrappin",
+      "developerName": "suversal",
+      "iconURL": "https://github.com/suversal.png",
+      "localizedDescription": "WrapPin Standard",
+      "version": "1.0.30",
+      "versionDate": "2026-12-28T03:48:04Z",
+      "downloadURL": "https://github.com/suversal/WrapPin/releases/download/v1.0.30/WrapPin-Standard-1.0.30-build123-unsigned.ipa",
+      "size": 7318542,
+      "versions": [
+        {
+          "version": "1.0.30",
+          "date": "2026-12-28T03:48:04Z",
+          "size": 7318542,
+          "downloadURL": "https://github.com/suversal/WrapPin/releases/download/v1.0.30/WrapPin-Standard-1.0.30-build123-unsigned.ipa"
+        }
+      ],
+      "versionDescription": "",
+      "catalogKey": "WrapPin"
+    },
+    {
+      "name": "iReloc",
+      "bundleIdentifier": "com.ireloc.ios",
+      "developerName": "copymuse",
+      "iconURL": "https://github.com/copymuse.png",
+      "localizedDescription": "iReloc",
+      "version": "1.1.0",
+      "versionDate": "2026-12-10T12:20:10Z",
+      "downloadURL": "https://github.com/copymuse/iReloc/releases/download/1.1.0/iReloc-v1.1.0.ipa",
+      "size": 6845016,
+      "versions": [
+        {
+          "version": "1.1.0",
+          "date": "2026-12-10T12:20:10Z",
+          "size": 6845016,
+          "downloadURL": "https://github.com/copymuse/iReloc/releases/download/1.1.0/iReloc-v1.1.0.ipa"
+        }
+      ],
+      "versionDescription": "",
+      "catalogKey": "iReloc"
+    }
+  ],
+  "news": [],
+  "sourceURL": "https://raw.githubusercontent.com/ShuMazaizai/SideStore/main/All.json"
+}
