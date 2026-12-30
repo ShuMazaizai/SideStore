@@ -18,10 +18,10 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: ${{ github.event.repository.default_branch }}
-      - name: Refresh eight apps
+      - name: Refresh subscriptions
         shell: python
         run: |
-          import json, os, urllib.request, re
+          import json, os, urllib.request
           from pathlib import Path
           from urllib.parse import urlparse
           
@@ -35,7 +35,7 @@ jobs:
               versions=app.get('versions') or [dict(version=app['version'],date=app['versionDate'],size=app['size'],downloadURL=app['downloadURL'])]
               versions=[v for v in versions if all(v.get(k) for k in ('version','date','size','downloadURL')) and urlparse(v['downloadURL']).scheme=='https']
               v=versions[0]
-              if not app.get('name') or not app.get('bundleIdentifier'): raise ValueError('missing app identity')
+              if not app.get('name'): raise ValueError('missing app name')
               app.update(versions=versions,version=v['version'],versionDate=v['date'],size=v['size'],downloadURL=v['downloadURL'])
               app['versionDescription']=v.get('localizedDescription',app.get('versionDescription',''))
               return app
@@ -76,20 +76,14 @@ jobs:
                           "iReloc",
                           "com.ireloc.ios"
                       ]
-                  },
-                  "ids": {
-                      "HGhubX": "com.hghubx.app",
-                      "LiveContainer": "com.kdt.livecontainer",
-                      "Andarium": "com.imxieyi.andarium",
-                      "Swipt": "io.nekohasekai.swipt",
-                      "twoyi": "app.twoyi",
-                      "iPadn": "app.local.iPadn"
                   }
               }
               path=Path('All.json')
               prev=json.loads(path.read_text()) if path.exists() else {}
-              old={a['catalogKey']:a for a in prev.get('apps',[]) if 'catalogKey' in a}
-              items={}
+              old={}
+              for app in prev.get('apps',[]):
+                  old.setdefault(app.get('catalogKey'),[]).append(app)
+              items=[]
               status={}
               for key in [*cfg['feeds'],*cfg['releases']]:
                   try:
@@ -103,20 +97,23 @@ jobs:
                                   data=get(cfg['feeds'][key])['apps']
                           else:
                               data=get(cfg['feeds'][key])['apps']
-                          matches=[a for a in data if a.get('bundleIdentifier')==cfg['ids'][key]]
-                          if len(matches)!=1: raise ValueError('ambiguous or missing app')
-                          a=normalize(matches[0])
+                          entries=[]
+                          for entry in data:
+                              try:
+                                  entries.append(normalize(entry))
+                              except (KeyError, TypeError, ValueError, IndexError, AttributeError):
+                                  print('::warning::',key,'Skipped malformed entry')
+                          if not entries: raise ValueError('empty source')
                       else:
-                          a=release(key,cfg['releases'][key])
-                      if key in old and a['bundleIdentifier']!=old[key]['bundleIdentifier']: raise ValueError('bundle ID changed')
-                      a['catalogKey']=key
+                          entries=[release(key,cfg['releases'][key])]
                       status[key]='已同步'
                   except Exception as e:
                       print('::warning::',key,type(e).__name__)
-                      status[key]='沿用缓存' if key in old else '尚未获取'
-                      if key not in old: continue
-                      a=old[key]
-                  items[a['bundleIdentifier']]=a
+                      entries=old.get(key,[])
+                      status[key]='沿用缓存' if entries else '尚未获取'
+                  for app in entries:
+                      app['catalogKey']=key
+                      items.append(app)
               summary=os.getenv('GITHUB_STEP_SUMMARY')
               if summary:
                   with open(summary,'a',encoding='utf8') as f:
@@ -124,7 +121,7 @@ jobs:
                       for key,state in status.items():
                           print('- '+key+' · '+state,file=f)
               if not items: raise RuntimeError('No valid apps')
-              src=dict(name='SideStore · 个人应用',identifier='personal.shumazaizai.apps',apps=list(items.values()),news=[],
+              src=dict(name='SideStore · 个人应用',identifier='personal.shumazaizai.apps',apps=items,news=[],
                        sourceURL='https://raw.githubusercontent.com/'+os.getenv('GITHUB_REPOSITORY','ShuMazaizai/SideStore')+'/'+os.getenv('GITHUB_REF_NAME','main')+'/All.json')
               tmp=Path('All.json.tmp')
               tmp.write_text(json.dumps(src,ensure_ascii=False,indent=2)+'\n',encoding='utf8')
