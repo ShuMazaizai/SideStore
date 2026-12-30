@@ -14,14 +14,14 @@ concurrency:
 jobs:
   sync:
     if: github.ref_name == github.event.repository.default_branch
-    runs-on: ubuntu-24.04-arm
+    runs-on: ubuntu-slim
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
         with:
           ref: ${{ github.event.repository.default_branch }}
       - name: Refresh subscriptions
-        shell: python
+        shell: python3 {0}
         run: |
           import json, os, urllib.request
           from pathlib import Path
