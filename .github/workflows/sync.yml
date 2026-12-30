@@ -1,0 +1,132 @@
+name: SideStore Sync
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '27 * * * *'
+  push:
+    paths:
+      - '.github/workflows/sync.yml'
+permissions:
+  contents: write
+concurrency: sidestore-sync
+jobs:
+  sync:
+    if: github.ref_name == github.event.repository.default_branch
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Refresh eight apps
+        shell: python
+        run: |
+          import json, os, urllib.request, re
+          from pathlib import Path
+          from urllib.parse import urlparse
+          
+          def get(url):
+              req=urllib.request.Request(url,headers={'User-Agent':'PersonalAppList/1'})
+              with urllib.request.urlopen(req,timeout=25) as f:
+                  return json.loads(f.read(8000000))
+          
+          def normalize(app):
+              app=dict(app)
+              versions=app.get('versions') or [dict(version=app['version'],date=app['versionDate'],size=app['size'],downloadURL=app['downloadURL'])]
+              versions=[v for v in versions if all(v.get(k) for k in ('version','date','size','downloadURL')) and urlparse(v['downloadURL']).scheme=='https']
+              v=versions[0]
+              if not app.get('name') or not app.get('bundleIdentifier'): raise ValueError('missing app identity')
+              app.update(versions=versions,version=v['version'],versionDate=v['date'],size=v['size'],downloadURL=v['downloadURL'])
+              app['versionDescription']=v.get('localizedDescription',app.get('versionDescription',''))
+              return app
+          
+          def release(name,params):
+              repo,prefix,bid=params
+              r=get('https://api.github.com/repos/'+repo+'/releases/latest')
+              files=[a for a in r['assets'] if a['name'].lower().endswith('.ipa')]
+              matches=[a for a in files if a['name'].casefold().startswith(prefix.casefold())]
+              if name=='iReloc' and len(files)==1:
+                  matches=files
+              if len(matches)!=1:
+                  raise ValueError('expected one matching IPA, found '+str(len(matches)))
+              a=matches[0]
+              if not a['browser_download_url'].startswith('https://github.com/'+repo+'/releases/download/'):
+                  raise ValueError('unexpected release URL')
+              owner=repo.split('/')[0]
+              return normalize(dict(name=name,bundleIdentifier=bid,developerName=owner,iconURL='https://github.com/'+owner+'.png',localizedDescription=('WrapPin Standard' if name=='WrapPin' else name),version=r['tag_name'].lstrip('v'),versionDate=r['published_at'],downloadURL=a['browser_download_url'],size=a['size']))
+          
+          def build():
+              cfg={
+                  "feeds": {
+                      "HGhubX": "https://raw.githubusercontent.com/zxsos/HGhubX/main/altstore.json",
+                      "LiveContainer": "https://github.com/LiveContainer/LiveContainer/releases/download/nightly/apps_nightly.json",
+                      "Andarium": "https://raw.githubusercontent.com/imxieyi/Kernarium/main/sideload/source.json",
+                      "Swipt": "https://packages.swipt.io/nightly/altstore.json",
+                      "twoyi": "https://twoyi.app/ios/source.json",
+                      "iPadn": "https://raw.githubusercontent.com/mengangs/ipadn/main/altstore-source.json"
+                  },
+                  "releases": {
+                      "WrapPin": [
+                          "suversal/WrapPin",
+                          "WrapPin-Standard-",
+                          "com.suversal.wrappin"
+                      ],
+                      "iReloc": [
+                          "copymuse/iReloc",
+                          "iReloc",
+                          "com.ireloc.ios"
+                      ]
+                  },
+                  "ids": {
+                      "HGhubX": "com.hghubx.app",
+                      "LiveContainer": "com.kdt.livecontainer",
+                      "Andarium": "com.imxieyi.andarium",
+                      "Swipt": "io.nekohasekai.swipt",
+                      "twoyi": "app.twoyi",
+                      "iPadn": "app.local.iPadn"
+                  }
+              }
+              path=Path('All.json')
+              prev=json.loads(path.read_text()) if path.exists() else {}
+              old={a['catalogKey']:a for a in prev.get('apps',[]) if 'catalogKey' in a}
+              items={}
+              status={}
+              for key in [*cfg['feeds'],*cfg['releases']]:
+                  try:
+                      if key in cfg['feeds']:
+                          data=get(cfg['feeds'][key])['apps']
+                          matches=[a for a in data if a.get('bundleIdentifier')==cfg['ids'][key]]
+                          if len(matches)!=1: raise ValueError('ambiguous or missing app')
+                          a=normalize(matches[0])
+                      else:
+                          a=release(key,cfg['releases'][key])
+                      if key in old and a['bundleIdentifier']!=old[key]['bundleIdentifier']: raise ValueError('bundle ID changed')
+                      a['catalogKey']=key
+                      status[key]='已同步'
+                  except Exception as e:
+                      print('::warning::',key,type(e).__name__)
+                      status[key]='沿用缓存' if key in old else '尚未获取'
+                      if key not in old: continue
+                      a=old[key]
+                  items[a['bundleIdentifier']]=a
+              summary=os.getenv('GITHUB_STEP_SUMMARY')
+              if summary:
+                  with open(summary,'a',encoding='utf8') as f:
+                      print('## 应用同步结果',file=f)
+                      for key,state in status.items():
+                          print('- '+key+' · '+state,file=f)
+              if not items: raise RuntimeError('No valid apps')
+              src=dict(name='SideStore · 个人应用',identifier='personal.shumazaizai.apps',apps=list(items.values()),news=[],
+                       sourceURL='https://raw.githubusercontent.com/'+os.getenv('GITHUB_REPOSITORY','ShuMazaizai/SideStore')+'/'+os.getenv('GITHUB_REF_NAME','main')+'/All.json')
+              tmp=Path('All.json.tmp')
+              tmp.write_text(json.dumps(src,ensure_ascii=False,indent=2)+'\n',encoding='utf8')
+              tmp.replace(path)
+              print('Apps:',len(items))
+          if __name__=='__main__': build()
+      - name: Publish All.json
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- All.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Refresh SideStore app metadata"
+            git push
+          fi
