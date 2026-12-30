@@ -18,17 +18,22 @@ https://raw.githubusercontent.com/ShuMazaizai/SideStore/main/All.json
 | iPadn | 公开归档版 |
 | WrapPin | Standard 正式版 |
 | iReloc | 正式版 |
+| GestaltX | 未接入自动同步 |
+| Erosion-CN | 未接入自动同步 |
+| AirBeep | 未接入自动同步 |
+| ForceDuo | 未接入自动同步 |
+| MLoc | 未接入自动同步 |
 
-[同步任务](../../actions/workflows/sync.yml)计划在每小时第 27 分钟检查一次，可手动运行。首次失败的应用暂时跳过，此后遇到同步失败会保留上次成功的数据。实际收录以 [All.json](All.json) 为准。
+[SideStore Sync](https://github.com/ShuMazaizai/SideStore/actions/workflows/sync.yml) 每小时检查一次更新，计划在每小时的第 27 分钟运行。首次失败的应用暂时跳过，此后遇到同步失败会保留上次成功的数据。实际收录以 [All.json](All.json) 为准。
 
 ## 合并规则
 
 JSON 订阅源只需在 [sync.yml](.github/workflows/sync.yml) 的 `feeds` 中填写不同的来源名称和地址。程序按来源合并有效条目，不核对包名，不按包名去重。一个来源可能包含多个应用，同一应用的不同渠道也可以同时出现在 All.json 中。客户端可能自行合并显示。WrapPin 和 iReloc 继续从 Releases 获取安装包信息。
 
-## HGhubX 如何更新
+## 如何更新
 
-1. 工作流读取 [HGhubX 官方源](https://raw.githubusercontent.com/zxsos/HGhubX/main/altstore.json)，直接汇入源内的应用。
-2. 提取版本号、日期、文件大小和 IPA 下载地址，更新到 All.json。只有内容变化时才提交。
-3. LCSign 刷新源后，选择 HGhubX 下载，客户端从作者的发布地址取得 IPA。签名和安装由用户在设备上完成。
+1. 打开 [SideStore Sync](https://github.com/ShuMazaizai/SideStore/actions/workflows/sync.yml)，点击 **Run workflow**，选择 `main`，再点击 **Run workflow** 确认。
+2. 等待任务完成，在运行摘要中查看各应用的同步结果。只有订阅内容变化时，工作流才会提交新的 [All.json](All.json)。
+3. 在 LCSign 中刷新软件源，选择需要更新的应用，下载 IPA 后在设备上签名安装。
 
 仓库只保存订阅信息，不托管 IPA 或证书。
