@@ -16,6 +16,8 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.repository.default_branch }}
       - name: Refresh eight apps
         shell: python
         run: |
@@ -92,7 +94,15 @@ jobs:
               for key in [*cfg['feeds'],*cfg['releases']]:
                   try:
                       if key in cfg['feeds']:
-                          data=get(cfg['feeds'][key])['apps']
+                          if key=='Swipt':
+                              try:
+                                  app=get('https://raw.githubusercontent.com/swipt-automation/swipt-packages/main/sources/swipt/nightly.json')['altstore']
+                                  app.setdefault('iconURL','https://github.com/swipt-automation/swipt/releases/download/nightly/icon.png')
+                                  data=[app]
+                              except Exception:
+                                  data=get(cfg['feeds'][key])['apps']
+                          else:
+                              data=get(cfg['feeds'][key])['apps']
                           matches=[a for a in data if a.get('bundleIdentifier')==cfg['ids'][key]]
                           if len(matches)!=1: raise ValueError('ambiguous or missing app')
                           a=normalize(matches[0])
