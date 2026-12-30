@@ -24,7 +24,7 @@ https://raw.githubusercontent.com/ShuMazaizai/SideStore/main/All.json
 | ForceDuo | 未接入自动同步 |
 | MLoc | 未接入自动同步 |
 
-[SideStore Sync](https://github.com/ShuMazaizai/SideStore/actions/workflows/sync.yml) 每小时检查一次更新，计划在每小时的第 27 分钟运行。首次失败的应用暂时跳过，此后遇到同步失败会保留上次成功的数据。实际收录以 [All.json](All.json) 为准。
+[SideStore Sync](https://github.com/ShuMazaizai/SideStore/actions/workflows/sync.yml) 每天按北京时间 05:43 定时检查一次更新。手动运行或修改工作流文件也会触发同步。新任务会取消同组中仍在排队或执行的旧任务，保留历史记录。首次失败的应用暂时跳过，此后遇到同步失败会保留上次成功的数据。实际收录以 [All.json](All.json) 为准。
 
 ## 合并规则
 
