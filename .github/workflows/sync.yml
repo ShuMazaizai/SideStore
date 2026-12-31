@@ -144,7 +144,7 @@ jobs:
                           "ForceDuo"
                       ],
                       "MLoc": [
-                          "huami1314/mloc"
+                          "huami1314/mloc",
                           "Mloc"
                       ]
                   }
