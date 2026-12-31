@@ -489,6 +489,28 @@
       "catalogKey": "Erosion-CN"
     },
     {
+      "name": "MLoc",
+      "bundleIdentifier": "com.huami.mloc",
+      "developerName": "huami1314",
+      "iconURL": "https://github.com/huami1314.png",
+      "localizedDescription": "MLoc",
+      "version": "1.4",
+      "versionDate": "2026-12-22T22:00:34Z",
+      "downloadURL": "https://github.com/huami1314/mloc/releases/download/v1.4/MLoc.ipa",
+      "size": 4095886,
+      "versions": [
+        {
+          "version": "1.4",
+          "date": "2026-12-22T22:00:34Z",
+          "size": 4095886,
+          "downloadURL": "https://github.com/huami1314/mloc/releases/download/v1.4/MLoc.ipa",
+          "catalogKey": "MLoc"
+        }
+      ],
+      "versionDescription": "",
+      "catalogKey": "MLoc"
+    },
+    {
       "name": "GestaltX",
       "bundleIdentifier": "com.huami.gestultx",
       "developerName": "huamidev",
