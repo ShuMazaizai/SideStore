@@ -130,7 +130,7 @@ jobs:
           
           def build():
               cfg={
-                  "liveSelection": ["HGhubX", "WrapPin"],
+                  "liveSelection": ["GestaltX", "Erosion-CN", "AirBeep", "ForceDuo", "Mloc"],
                   "feeds": {
                       "HGhubX": "https://raw.githubusercontent.com/zxsos/HGhubX/main/altstore.json",
                       "LiveContainer": "https://github.com/LiveContainer/LiveContainer/releases/download/nightly/apps_nightly.json",
@@ -139,7 +139,9 @@ jobs:
                       "Swipt": "https://packages.swipt.io/nightly/altstore.json",
                       "twoyi": "https://twoyi.app/ios/source.json",
                       "iPadn": "https://raw.githubusercontent.com/mengangs/ipadn/main/altstore-source.json",
-                                
+                      "GestaltX": "https://raw.githubusercontent.com/bebound/AltGallery/master/apps/GestaltX/apps.json",
+                      "Erosion-CN": "https://raw.githubusercontent.com/Kianuni/Erosion-CN/main/apps.json",
+                      "AirBeep": "https://raw.githubusercontent.com/bebound/AltGallery/master/apps/AirBeep/apps.json"                                
                   },
                   "releases": {
                       "WrapPin": [
@@ -150,7 +152,14 @@ jobs:
                           "copymuse/iReloc",
                           "iReloc"
                       ],
-                      
+                      "ForceDuo": [
+                          "34306/ForceDuoApp",
+                          "ForceDuo"
+                      ],
+                      "MLoc": [
+                          "huami1314/mloc",
+                          "Mloc"
+                      ]                      
                   }
               }
               path=Path('All.json')
