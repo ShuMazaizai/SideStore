@@ -130,7 +130,7 @@ jobs:
           
           def build():
               cfg={
-                  "liveSelection": ["GestaltX", "Erosion-CN", "AirBeep", "ForceDuo", "MLoc"],
+                  "liveSelection": ["GestaltX", "Erosion-CN", "AirBeep", "ForceDuo"],
                   "feeds": {
                       "HGhubX": "https://raw.githubusercontent.com/zxsos/HGhubX/main/altstore.json",
                       "LiveContainer": "https://github.com/LiveContainer/LiveContainer/releases/download/nightly/apps_nightly.json",
