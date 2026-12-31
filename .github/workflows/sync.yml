@@ -2,7 +2,7 @@ name: SideStore Sync
 on:
   workflow_dispatch:
   schedule:
-    - cron: '27 * * * *'
+    - cron: '7,22,37,52 * * * *'
   push:
     paths:
       - '.github/workflows/sync.yml'
@@ -21,6 +21,8 @@ jobs:
         with:
           ref: ${{ github.event.repository.default_branch }}
       - name: Refresh subscriptions
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         shell: python3 {0}
         run: |
           import json, os, urllib.request, plistlib, re, tempfile, zipfile
@@ -29,7 +31,14 @@ jobs:
           from urllib.parse import urlparse
           
           def get(url):
-              req=urllib.request.Request(url,headers={'User-Agent':'PersonalAppList/1'})
+              req=urllib.request.Request(url,headers={
+                  'User-Agent':'PersonalAppList/1'
+              })
+              token=os.getenv('GITHUB_TOKEN')
+              if url.startswith('https://api.github.com/') and token:
+                  req.add_unredirected_header(
+                      'Authorization','Bearer '+token
+                  )
               with urllib.request.urlopen(req,timeout=25) as f:
                   return json.loads(f.read(8000000))
           
@@ -114,19 +123,66 @@ jobs:
                   merged.append(result)
               return merged
 
-          def release(name,params):
+          def release(name,params,previous):
               repo,prefix=params
               r=get('https://api.github.com/repos/'+repo+'/releases/latest')
-              files=[a for a in r['assets'] if a['name'].lower().endswith('.ipa')]
-              matches=[a for a in files if a['name'].casefold().startswith(prefix.casefold())]
+              files=[a for a in r['assets']
+                     if a['name'].lower().endswith('.ipa')]
+              matches=[a for a in files
+                       if a['name'].casefold().startswith(prefix.casefold())]
+
               if len(matches)!=1:
                   raise ValueError('expected one matching IPA, found '+str(len(matches)))
+
               a=matches[0]
-              if not a['browser_download_url'].startswith('https://github.com/'+repo+'/releases/download/'):
+              url=a['browser_download_url']
+
+              if not url.startswith('https://github.com/'+repo+'/releases/download/'):
                   raise ValueError('unexpected release URL')
-              bid=read_bundle_id(a)
+
+              version=r['tag_name'].lstrip('v')
+              assetKey=[
+                  a['id'],
+                  a['updated_at'],
+                  a['size'],
+                  a.get('digest'),
+                  url,
+                  version
+              ]
+
+              bid=None
+              for app in previous:
+                  for v in app.get('versions',[]):
+                      if v.get('githubAssetKey')==assetKey:
+                          bid=app.get('bundleIdentifier')
+                          break
+                  if bid:
+                      break
+
+              if bid:
+                  print(name,'安装包未变化，跳过下载')
+              else:
+                  print(name,'首次获取或安装包变化，下载 IPA')
+                  bid=read_bundle_id(a)
+
               owner=repo.split('/')[0]
-              return normalize(dict(name=name,bundleIdentifier=bid,developerName=owner,iconURL='https://github.com/'+owner+'.png',localizedDescription=('WrapPin Standard' if name=='WrapPin' else name),version=r['tag_name'].lstrip('v'),versionDate=r['published_at'],downloadURL=a['browser_download_url'],size=a['size']))
+
+              result=normalize(dict(
+                  name=name,
+                  bundleIdentifier=bid,
+                  developerName=owner,
+                  iconURL='https://github.com/'+owner+'.png',
+                  localizedDescription=(
+                      'WrapPin Standard' if name=='WrapPin' else name
+                  ),
+                  version=version,
+                  versionDate=r['published_at'],
+                  downloadURL=url,
+                  size=a['size']
+              ))
+
+              result['versions'][0]['githubAssetKey']=assetKey
+              return result
           
           def build():
               cfg={
@@ -194,7 +250,7 @@ jobs:
                                   print('::warning::',key,'Skipped malformed entry')
                           if not entries: raise ValueError('empty source')
                       else:
-                          entries=[release(key,cfg['releases'][key])]
+                          entries=[release(key,cfg['releases'][key],old.get(key,[]))]
                       status[key]='已同步'
                   except Exception as e:
                       print('::warning::',key,type(e).__name__)
