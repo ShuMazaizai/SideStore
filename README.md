@@ -11,7 +11,7 @@ https://raw.githubusercontent.com/ShuMazaizai/SideStore/main/All.json
 | 应用 | 渠道 |
 | --- | --- |
 | HGhubX | 作者的 AltStore 源 |
-| LiveContainer | Nightly 独立版 |
+| LiveContainer | 稳定版与每夜版（独立版） |
 | Andarium | Kernarium 官方源 |
 | Swipt | Nightly |
 | Twoyi | 作者的 iOS 源 |
@@ -24,11 +24,16 @@ https://raw.githubusercontent.com/ShuMazaizai/SideStore/main/All.json
 | ForceDuo | 未接入自动同步 |
 | MLoc | 未接入自动同步 |
 
-[SideStore Sync](https://github.com/ShuMazaizai/SideStore/actions/workflows/sync.yml) 每天按北京时间 05:43 定时检查一次更新。手动运行或修改工作流文件也会触发同步。新任务会取消同组中仍在排队或执行的旧任务，保留历史记录。首次失败的应用暂时跳过，此后遇到同步失败会保留上次成功的数据。实际收录以 [All.json](All.json) 为准。
+[SideStore Sync](https://github.com/ShuMazaizai/SideStore/actions/workflows/sync.yml) 每小时的第 43 分钟定时检查一次更新。手动运行或修改工作流文件也会触发同步。新任务会取消同组中仍在排队或执行的旧任务，保留历史记录。首次失败的应用暂时跳过，此后遇到同步失败会保留上次成功的数据。实际收录以 [All.json](All.json) 为准。
 
 ## 合并规则
 
-JSON 订阅源只需在 [sync.yml](.github/workflows/sync.yml) 的 `feeds` 中填写不同的来源名称和地址。程序按来源合并有效条目，不核对包名，不按包名去重。一个来源可能包含多个应用，同一应用的不同渠道也可以同时出现在 All.json 中。客户端可能自行合并显示。WrapPin 和 iReloc 继续从 Releases 获取安装包信息。
+[sync.yml](.github/workflows/sync.yml) 自动读取包名，无需手填包名或维护对照表。
+
+- `feeds` 只需来源名称和 JSON 地址。程序读取上游应用的 `bundleIdentifier`。
+- `releases` 只需来源名称、仓库和 IPA 文件名前缀。程序临时下载匹配的正式版 IPA，从主应用的 Info.plist 读取包名，不执行安装包。单包上限 512 MiB。
+- 同一包名只显示一个应用，版本列表按发布时间从新到旧排列。版本、构建号和下载地址完全相同的记录仅保留一次。
+- LiveContainer 的稳定版和每夜版在版本说明中标注渠道，默认下载最新发布的版本。客户端需要支持历史版本选择才能切换渠道。
 
 ## 如何更新
 
