@@ -192,6 +192,14 @@
           "date": "2026-12-14T01:56:08+08:00",
           "size": 534724,
           "downloadURL": "https://github.com/34306/ForceDuoApp/releases/download/2.1/ForceDuo-2.1-unsigned.ipa",
+          "githubAssetKey": [
+            875719668,
+            "2026-12-13T17:56:06Z",
+            534724,
+            "sha256:11d8cfb16e0d31b62dd092ac964807b9c4ee5651273b5ebd055b8e582ac2f24c",
+            "https://github.com/34306/ForceDuoApp/releases/download/2.1/ForceDuo-2.1-unsigned.ipa",
+            "2.1"
+          ],
           "catalogKey": "ForceDuo"
         }
       ],

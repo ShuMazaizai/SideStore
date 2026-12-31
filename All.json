@@ -79,6 +79,14 @@
           "date": "2026-12-28T11:48:04+08:00",
           "size": 7318542,
           "downloadURL": "https://github.com/suversal/WrapPin/releases/download/v1.0.30/WrapPin-Standard-1.0.30-build123-unsigned.ipa",
+          "githubAssetKey": [
+            956033294,
+            "2026-12-28T03:47:47Z",
+            7318542,
+            "sha256:ea73936f6dda5d4afaffd85feef581cf06c13a21a293294938ca595deb42baf2",
+            "https://github.com/suversal/WrapPin/releases/download/v1.0.30/WrapPin-Standard-1.0.30-build123-unsigned.ipa",
+            "1.0.30"
+          ],
           "catalogKey": "WrapPin"
         }
       ],
@@ -504,6 +512,14 @@
           "date": "2026-12-23T06:00:34+08:00",
           "size": 4095886,
           "downloadURL": "https://github.com/huami1314/mloc/releases/download/v1.4/MLoc.ipa",
+          "githubAssetKey": [
+            924166669,
+            "2026-12-22T22:00:33Z",
+            4095886,
+            "sha256:92e1e632befd177ec66d2105d99124f60ff6fe6c2a8621c27a50bb8aa5370562",
+            "https://github.com/huami1314/mloc/releases/download/v1.4/MLoc.ipa",
+            "1.4"
+          ],
           "catalogKey": "MLoc"
         }
       ],
@@ -663,6 +679,14 @@
           "date": "2026-12-14T01:56:08+08:00",
           "size": 534724,
           "downloadURL": "https://github.com/34306/ForceDuoApp/releases/download/2.1/ForceDuo-2.1-unsigned.ipa",
+          "githubAssetKey": [
+            875719668,
+            "2026-12-13T17:56:06Z",
+            534724,
+            "sha256:11d8cfb16e0d31b62dd092ac964807b9c4ee5651273b5ebd055b8e582ac2f24c",
+            "https://github.com/34306/ForceDuoApp/releases/download/2.1/ForceDuo-2.1-unsigned.ipa",
+            "2.1"
+          ],
           "catalogKey": "ForceDuo"
         }
       ],
@@ -685,6 +709,14 @@
           "date": "2026-12-10T20:20:10+08:00",
           "size": 6845016,
           "downloadURL": "https://github.com/copymuse/iReloc/releases/download/1.1.0/iReloc-v1.1.0.ipa",
+          "githubAssetKey": [
+            860295091,
+            "2026-12-10T12:30:22Z",
+            6845016,
+            "sha256:4e2f6de6094b714fdfedfa8fe96e727113119e69827262a8657aa75ea6bff8b3",
+            "https://github.com/copymuse/iReloc/releases/download/1.1.0/iReloc-v1.1.0.ipa",
+            "1.1.0"
+          ],
           "catalogKey": "iReloc"
         }
       ],
