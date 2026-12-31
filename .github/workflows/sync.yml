@@ -36,6 +36,16 @@ jobs:
 
           # 上游仅提供日期或未标明时区时，以北京时间解释。无效日期排在最后。
           LOCAL = timezone(timedelta(hours=8))
+          def beijing_time(value):
+              try:
+                  if len(value) == 10:
+                      return value
+                  dt = datetime.fromisoformat(value.replace('Z', '+00:00'))
+                  if dt.tzinfo is None:
+                      dt = dt.replace(tzinfo=LOCAL)
+                  return dt.astimezone(LOCAL).isoformat(timespec='seconds')
+              except (ValueError, TypeError, AttributeError, OverflowError):
+                  return value
           def published_at(app):
               try:
                   dt = datetime.fromisoformat(app['versionDate'].replace('Z', '+00:00'))
@@ -49,6 +59,8 @@ jobs:
               app=dict(app)
               versions=app.get('versions') or [dict(version=app['version'],date=app['versionDate'],size=app['size'],downloadURL=app['downloadURL'])]
               versions=[v for v in versions if all(v.get(k) for k in ('version','date','size','downloadURL')) and urlparse(v['downloadURL']).scheme=='https']
+              for v in versions:
+                  v['date'] = beijing_time(v['date'])
               versions.sort(key=lambda v:published_at({'versionDate':v['date']}),reverse=True)
               v=versions[0]
               bid=app.get('bundleIdentifier')
