@@ -2,7 +2,7 @@ name: SideStore Sync
 on:
   workflow_dispatch:
   schedule:
-    - cron: '43 * * * *'
+    - cron: '27 * * * *'
   push:
     paths:
       - '.github/workflows/sync.yml'
@@ -126,7 +126,9 @@ jobs:
                       "Swipt": "https://packages.swipt.io/nightly/altstore.json",
                       "twoyi": "https://twoyi.app/ios/source.json",
                       "iPadn": "https://raw.githubusercontent.com/mengangs/ipadn/main/altstore-source.json",
-          
+                      "GestaltX": "https://raw.githubusercontent.com/bebound/AltGallery/master/apps/GestaltX/apps.json",
+                      "Erosion-CN": "https://raw.githubusercontent.com/Kianuni/Erosion-CN/main/apps.json",
+                      "AirBeep": "https://raw.githubusercontent.com/bebound/AltGallery/master/apps/AirBeep/apps.json"          
                   },
                   "releases": {
                       "WrapPin": [
@@ -136,6 +138,14 @@ jobs:
                       "iReloc": [
                           "copymuse/iReloc",
                           "iReloc"
+                      ],
+                      "ForceDuo": [
+                          "34306/ForceDuoApp",
+                          "ForceDuo"
+                      ],
+                      "MLoc": [
+                          "huami1314/mloc"
+                          "Mloc"
                       ]
                   }
               }
