@@ -10,7 +10,7 @@ https://raw.githubusercontent.com/ShuMazaizai/SideStore/main/All.json
 
 ## LiveContainer 专用源
 
-只收录 HGhubX 和 WrapPin 标准版。版本、排序与缓存均来自同一次同步。应用能否在容器中完整运行取决于设备与权限。
+只收录部分需要证书Bundle的软件。版本、排序与缓存均来自同一次同步。应用能否在容器中完整运行取决于设备与权限。
 
 ```text
 https://raw.githubusercontent.com/ShuMazaizai/SideStore/main/LiveContainer.json
@@ -28,11 +28,11 @@ https://raw.githubusercontent.com/ShuMazaizai/SideStore/main/LiveContainer.json
 | iPadn | 公开归档版 |
 | WrapPin | Standard 正式版 |
 | iReloc | 正式版 |
-| GestaltX | 未接入自动同步 |
-| Erosion-CN | 未接入自动同步 |
-| AirBeep | 未接入自动同步 |
-| ForceDuo | 未接入自动同步 |
-| MLoc | 未接入自动同步 |
+| GestaltX | 独立源 |
+| Erosion-CN | 独立源 |
+| AirBeep | 独立源 |
+| ForceDuo | 自动化抓取 |
+| MLoc | 自动化抓取 |
 
 [SideStore Sync](https://github.com/ShuMazaizai/SideStore/actions/workflows/sync.yml) 每小时的第 27 分钟定时检查一次更新。手动运行或修改工作流文件也会触发同步。新任务会取消同组中仍在排队或执行的旧任务，保留历史记录。首次失败的应用暂时跳过，此后遇到同步失败会保留上次成功的数据。专用源条目不完整时保留上一次的专用源。
 
