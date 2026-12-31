@@ -130,6 +130,7 @@ jobs:
           
           def build():
               cfg={
+                  "liveSelection": ["HGhubX", "WrapPin"],
                   "feeds": {
                       "HGhubX": "https://raw.githubusercontent.com/zxsos/HGhubX/main/altstore.json",
                       "LiveContainer": "https://github.com/LiveContainer/LiveContainer/releases/download/nightly/apps_nightly.json",
@@ -200,20 +201,30 @@ jobs:
                       for key,state in status.items():
                           print('- '+key+' · '+state,file=f)
               if not items: raise RuntimeError('No valid apps')
-              items=merge_apps(items)
-              items.sort(key=published_at, reverse=True)
-              src=dict(name='SideStore · 个人应用',identifier='personal.shumazaizai.apps',apps=items,news=[],
-                       sourceURL='https://raw.githubusercontent.com/'+os.getenv('GITHUB_REPOSITORY','ShuMazaizai/SideStore')+'/'+os.getenv('GITHUB_REF_NAME','main')+'/All.json')
-              tmp=Path('All.json.tmp')
-              tmp.write_text(json.dumps(src,ensure_ascii=False,indent=2)+'\n',encoding='utf8')
-              tmp.replace(path)
-              print('Apps:',len(items))
+              base='https://raw.githubusercontent.com/'+os.getenv('GITHUB_REPOSITORY','ShuMazaizai/SideStore')+'/'+os.getenv('GITHUB_REF_NAME','main')+'/'
+              def publish(filename,title,identifier,rows):
+                  apps=merge_apps(rows)
+                  apps.sort(key=published_at,reverse=True)
+                  src=dict(name=title,identifier=identifier,apps=apps,news=[],sourceURL=base+filename)
+                  tmp=Path(filename+'.tmp')
+                  tmp.write_text(json.dumps(src,ensure_ascii=False,indent=2)+'\n',encoding='utf8')
+                  tmp.replace(filename)
+                  print(filename,len(apps))
+
+              publish('All.json','SideStore · 个人应用','personal.shumazaizai.apps',items)
+              selected=set(cfg['liveSelection'])
+              subset=[a for a in items if a['catalogKey'] in selected and
+                      a['name'].strip().casefold()==a['catalogKey'].casefold()]
+              if {a['catalogKey'] for a in subset}==selected and len(subset)==len(selected):
+                  publish('LiveContainer.json','SideStore · LiveContainer 精选','personal.shumazaizai.live',subset)
+              else:
+                  print('::warning::Selection incomplete or ambiguous, retaining previous LiveContainer.json')
           if __name__=='__main__': build()
-      - name: Publish All.json
+      - name: Publish both subscription feeds
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add -- All.json
+          git add -- All.json LiveContainer.json
           if ! git diff --cached --quiet; then
             git commit -m "Refresh SideStore app metadata"
             git push
